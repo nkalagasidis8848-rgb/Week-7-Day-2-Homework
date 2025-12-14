@@ -1,0 +1,54 @@
+<%- include('header'); %>
+<%- include('nav'); %>
+
+<main>
+  <h3>Sign Up</h3>
+
+  <!-- Display error message from backend -->
+  <% if (typeof error !== 'undefined' && error) { %>
+    <div style="color: red; font-weight: bold; margin-bottom: 10px;">
+      <%= error %>
+    </div>
+  <% } %>
+
+  <form action="/register" method="POST" id="registerForm">
+    <label for="username">Username</label>
+    <input type="text" id="username" name="username" required>
+    <small style="display:block; margin-bottom:8px; color:#555;">
+      * Must be at least 3 characters, letters and numbers only
+    </small>
+
+    <label for="password">Password</label>
+    <input type="password" id="password" name="password" required>
+    <small style="display:block; margin-bottom:8px; color:#555;">
+      * At least 8 characters, with uppercase, lowercase, number, and symbol
+    </small>
+
+    <label for="email">Email</label>
+    <input type="email" name="email" id="email" required>
+
+    <label for="phone">Phone</label>
+    <input type="text" name="phone" id="phone">
+
+    <button class="btn btn-success" type="submit">Submit</button>
+  </form>
+</main>
+
+<!-- Client-side validation -->
+<script>
+  document.getElementById('registerForm').addEventListener('submit', function (e) {
+    const username = document.getElementById('username').value.trim();
+    const password = document.getElementById('password').value.trim();
+
+    const usernameValid = /^[a-zA-Z0-9]{3,}$/.test(username);
+    const passwordValid = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/.test(password);
+
+    if (!usernameValid) {
+      e.preventDefault();
+      alert('Username must be at least 3 characters long and contain only letters or numbers.');
+    } else if (!passwordValid) {
+      e.preventDefault();
+      alert('Password must be at least 8 characters long and include uppercase, lowercase, number, and special character.');
+    }
+  });
+</script>
